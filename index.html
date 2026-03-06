@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title>Trees</title>
+        <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    
+<main class="container mx-auto">
+<h2 class="text-2xl text-green-400 text-center font-bold"> Choices Your Trees</h2>
+
+<div class=" grid grid-cols-4 gap-4 mt-5 ">
+    
+    <!-- Categories of trees -->
+    <div class="shadow-md rounded-lg col-span-1"> 
+        <div class="sticky top-9 ">
+            <h2 class="text-2xl text-green-500 text-center font-bold mb-3">Categories</h2>
+             <button class="btn btn-primary w-full mb-3" id="allTreesBtn">All Trees</button>
+
+             <div id="categoryContainer" class="space-y-3">
+             </div>
+        </div>
+        
+        <dialog id="tree-details-modal" class="modal">
+            <div class="modal-box">
+
+                <!-- Modal Header with Close Button -->
+                <div class="flex justify-between items-start mb-4">
+                    <h3 class="font-bold text-2xl text-green-700" id="modalTitle">Tree Details</h3>
+                    <button class="btn btn-sm btn-circle btn-ghost"
+                        onclick="document.getElementById('tree-details-modal').close()">✕</button>
+                </div>
+
+                <!-- Modal Content -->
+                <div class=" gap-6">
+                    <!-- Plant Image -->
+                    <img id="modalImage" src="" alt="plant" class="w-full !h-[250px] object-cover rounded-lg mb-12">
+
+                    <!-- Plant Details -->
+                    <div class="">
+                        <p class="text-sm text-gray-500 mb-2">
+                            <span class="font-bold">Category:</span>
+                            <span id="modalCategory" class="badge badge-primary"></span>
+                        </p>
+                        <p class="text-sm text-gray-600 mb-4">
+                            <span id="modalDescription"></span>
+                        </p>
+                        <div class="flex items-baseline gap-2 mb-6">
+                            <span class="text-3xl font-bold text-green-600">$<span id="modalPrice">0</span></span>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="modal-action">
+                    <form method="dialog">
+                        <!-- if there is a button in form, it will close the modal -->
+                        <button class="btn">Close</button>
+                    </form>
+                </div>
+            </div>
+        </dialog>
+
+    </div>
+
+
+
+    <!-- trees  -->
+    <div class="shadow-md rounded-lg col-span-2">
+        <div id="treeContainer" class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+            <!-- added by js -->
+             <!-- <div class="card bg-base-100  shadow-sm">
+                <figure>
+                <img
+                    src="https://img.daisyui.com/images/stock/photo-1606107557195-0e29a4b5b4aa.webp"
+                    alt="Shoes" />
+                </figure>
+                <div class="card-body">
+                 <h2 class="card-title">Card Title</h2>
+                 <p class="line-clamp-2">A card component has a figure, a body part, and inside body there are title and actions parts</p>
+                 <div class="badge badge-success">Success</div>
+                    <div class="flex justify-between items-center mt-3">
+                        <h2 class="text-green-600 font-bold">$100.00</h2>
+                        <button class="btn btn-primary">Add</button>
+                    </div>
+                </div>
+            </div>  -->
+        </div>
+        <!-- loading... -->
+
+        <div id="loadingSpinner" class=" hidden justify-center pt-[40%] pl-[50%]">
+            <span class="loading loading-spinner text-success"></span>
+        </div>
+
+
+
+     </div>
+
+    <!-- cards -->
+    <div class=" shadow-md rounded-lg col-span-1"> 
+        <h2 class="text-2xl text-green-500 text-center font-bold">Card</h2>
+
+        <div id="cartContainer" class="card space-y-4">
+            <!-- <div class=" bg-slate-100 p-4 rounded-lg">
+            <div class="flex justify-between text-center">
+                 <div>
+                    <h2 class="text-sm text-gray-500 text-left">Name</h2>
+                    <p class="text-sm text-gray-500 text-left"> $2000 × 10</p>
+                </div>
+                <button class="btn btn-ghost ">X</button>
+            </div>
+            <p class="text-right font-semibold text-xl">$500</p>
+            </div> -->
+        </div>
+
+        <div id="emptyCartMessage" class="text-center py-4 ">
+                <p class="text-center text-gray-500 mt-5 font-bold">Your cart is empty</p>
+                <p class="text-center text-gray-500">Add some plants to your cart!</p>
+        </div>
+        
+        <div class="flex justify-between text-center rounded-lg bg-green-50 p-4 my-5 font-bold">
+            <span>Total:</span>
+            <span id="totalAmount">$0</span>
+        </div>
+        
+    </div>
+
+</div>
+
+
+
+</main>
+
+
+
+<script src="script.js"></script>
+</body>
+</html>
